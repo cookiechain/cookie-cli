@@ -47,7 +47,10 @@ jobs:
           LLVM_PREFIX="$(brew --prefix llvm)"
           echo "LLVM_CONFIG_PATH=${LLVM_PREFIX}/bin/llvm-config" >> "$GITHUB_ENV"
           echo "LIBCLANG_PATH=${LLVM_PREFIX}/lib" >> "$GITHUB_ENV"
-          echo "${LLVM_PREFIX}/bin" >> "$GITHUB_PATH"
+          echo "CC=$(xcrun -f clang)" >> "$GITHUB_ENV"
+          echo "CXX=$(xcrun -f clang++)" >> "$GITHUB_ENV"
+          echo "AR=$(xcrun -f ar)" >> "$GITHUB_ENV"
+          echo "RANLIB=$(xcrun -f ranlib)" >> "$GITHUB_ENV"
       - name: Build release tarball
         run: scripts/create-release-tarball.sh --target "${{ matrix.target }}" --channel-or-tag "${{ github.ref_name }}" --tarball-basename cookie-release
       - name: Upload artifacts
