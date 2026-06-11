@@ -32,10 +32,22 @@ jobs:
           targets: ${{ matrix.target }}
       - name: Install Linux dependencies
         if: runner.os == 'Linux'
-        run: sudo apt-get update && sudo apt-get install -y build-essential clang libudev-dev pkg-config
+        run: sudo apt-get update && sudo apt-get install -y build-essential clang llvm-dev libclang-dev libudev-dev pkg-config
       - name: Install macOS dependencies
         if: runner.os == 'macOS'
-        run: brew install coreutils
+        run: brew install coreutils llvm
+      - name: Configure Linux LLVM paths
+        if: runner.os == 'Linux'
+        run: |
+          echo "LLVM_CONFIG_PATH=$(command -v llvm-config)" >> "$GITHUB_ENV"
+          echo "LIBCLANG_PATH=$(llvm-config --libdir)" >> "$GITHUB_ENV"
+      - name: Configure macOS LLVM paths
+        if: runner.os == 'macOS'
+        run: |
+          LLVM_PREFIX="$(brew --prefix llvm)"
+          echo "LLVM_CONFIG_PATH=${LLVM_PREFIX}/bin/llvm-config" >> "$GITHUB_ENV"
+          echo "LIBCLANG_PATH=${LLVM_PREFIX}/lib" >> "$GITHUB_ENV"
+          echo "${LLVM_PREFIX}/bin" >> "$GITHUB_PATH"
       - name: Build release tarball
         run: scripts/create-release-tarball.sh --target "${{ matrix.target }}" --channel-or-tag "${{ github.ref_name }}" --tarball-basename cookie-release
       - name: Upload artifacts
