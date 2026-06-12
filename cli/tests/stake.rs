@@ -404,7 +404,7 @@ async fn test_stake_delegation_and_withdraw_available() {
     // is activating
     check_balance!(0, &rpc_client, &recipient_pubkey);
 
-    // Add extra SOL to the stake account
+    // Add extra COOK to the stake account
     request_and_confirm_airdrop(
         &rpc_client,
         &config_validator,
@@ -434,7 +434,7 @@ async fn test_stake_delegation_and_withdraw_available() {
         compute_unit_price: None,
     };
     process_command(&config_validator).await.unwrap();
-    // Extra (inactive) SOL is withdrawn
+    // Extra (inactive) COOK is withdrawn
     check_balance!(5 * LAMPORTS_PER_SOL, &rpc_client, &recipient_pubkey);
 
     // Deactivate stake
@@ -575,7 +575,7 @@ async fn test_stake_delegation_and_withdraw_all() {
     };
     process_command(&config_validator).await.unwrap_err();
 
-    // Add extra SOL to the stake account
+    // Add extra COOK to the stake account
     request_and_confirm_airdrop(
         &rpc_client,
         &config_validator,
