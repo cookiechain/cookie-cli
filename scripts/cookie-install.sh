@@ -28,6 +28,16 @@ case "$(uname -s)" in
   *) echo "Unsupported OS: $(uname -s)" >&2; exit 1 ;;
 esac
 
+if [[ "$os" == "apple-darwin" ]] && [[ ! -e /opt/homebrew/opt/libusb/lib/libusb-1.0.0.dylib ]]; then
+  if command -v brew >/dev/null 2>&1; then
+    echo "Installing Cookie Chain CLI runtime dependency: libusb"
+    brew install libusb
+  else
+    echo "Cookie Chain CLI requires libusb on macOS. Install Homebrew, then run: brew install libusb" >&2
+    exit 1
+  fi
+fi
+
 case "$(uname -m)" in
   arm64|aarch64) arch="aarch64" ;;
   x86_64|amd64) arch="x86_64" ;;
